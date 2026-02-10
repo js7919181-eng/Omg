@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mera Pehla Online Game</title>
+    <style>
+        body { text-align: center; background: #222; color: white; font-family: Arial; }
+        canvas { border: 2px solid #fff; background: #000; margin-top: 20px; cursor: crosshair; }
+    </style>
+</head>
+<body>
+    <h1>Score: <span id="score">0</span></h1>
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        let score = 0;
+        let ball = { x: 300, y: 200, radius: 20 };
+
+        function drawBall() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+            ctx.fillStyle = "#00FF00";
+            ctx.fill();
+            ctx.closePath();
+        }
+
+        function moveBall() {
+            ball.x = Math.random() * (canvas.width - 40) + 20;
+            ball.y = Math.random() * (canvas.height - 40) + 20;
+        }
+
+        canvas.addEventListener("mousedown", function(e) {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            // Check if ball is clicked
+            const dist = Math.sqrt((mouseX - ball.x)**2 + (mouseY - ball.y)**2);
+            if (dist < ball.radius) {
+                score++;
+                document.getElementById("score").innerText = score;
+                moveBall();
+                drawBall();
+            }
+        });
+
+        drawBall(); // Start game
+    </script>
+</body>
+</html>
